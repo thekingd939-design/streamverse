@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  createUserWithEmailAndPassword,
-  signInWithPopup,
-  updateProfile,
-} from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithPopup, updateProfile, sendEmailVerification } from "firebase/auth";
 import { auth, googleProvider } from "../services/firebase";
 import "../App.css";
 
@@ -35,10 +31,15 @@ function Signup() {
     try {
       const result = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(result.user, { displayName: username });
-      navigate("/");
+      await sendEmailVerification(result.user);
+      navigate("/profile");
     } catch (err) {
       if (err.code === "auth/email-already-in-use") {
         setError("This email is already registered. Try logging in!");
+      } else if (err.code === "auth/invalid-email") {
+        setError("Please enter a valid email address.");
+      } else if (err.code === "auth/weak-password") {
+        setError("Password must be at least 6 characters.");
       } else {
         setError("Signup failed. Please try again.");
       }
@@ -52,7 +53,7 @@ function Signup() {
     setError("");
     try {
       await signInWithPopup(auth, googleProvider);
-      navigate("/");
+      navigate("/profile");
     } catch (err) {
       setError("Google sign-up failed. Please try again.");
     } finally {

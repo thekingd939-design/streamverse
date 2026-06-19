@@ -4595,3 +4595,70 @@ nav {
     text-align: center !important;
   }
 }
+/* ===== EMAIL VERIFICATION BANNER ===== */
+.verify-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(253, 203, 110, 0.08);
+  border: 1px solid rgba(253, 203, 110, 0.35);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+}
+
+.verify-banner-text strong {
+  color: #fdcb6e;
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.verify-banner-text p {
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+.verify-banner-text b {
+  color: #ddd;
+}
+
+.verify-banner-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.verify-resend-btn {
+  background: rgba(253, 203, 110, 0.15);
+  color: #fdcb6e;
+  border: 1px solid rgba(253, 203, 110, 0.4);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.verify-resend-btn:hover { background: rgba(253, 203, 110, 0.25); transform: none; }
+.verify-resend-btn:disabled { opacity: 0.6; cursor: default; }
+
+.verify-check-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ccc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.verify-check-btn:hover { background: rgba(255, 255, 255, 0.12); transform: none; }
+
+@media (max-width: 768px) {
+  .verify-banner { flex-direction: column; align-items: flex-start; }
+}

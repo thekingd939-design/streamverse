@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "../App.css";
 
 const features = [
@@ -46,6 +47,21 @@ const plans = [
 ];
 
 function Premium() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  const handlePlanClick = (planName) => {
+    if (planName === "Free") {
+      navigate("/");
+      return;
+    }
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+    alert("💳 Payment system coming soon! We're working on secure Stripe checkout. Stay tuned!");
+  };
+
   return (
     <div className="premium-page">
 
@@ -76,9 +92,12 @@ function Premium() {
                 </li>
               ))}
             </ul>
-            <Link to={plan.name === "Free" ? "/" : "/signup"}>
-              <button className={`plan-cta ${plan.ctaClass}`}>{plan.cta}</button>
-            </Link>
+            <button
+              className={`plan-cta ${plan.ctaClass}`}
+              onClick={() => handlePlanClick(plan.name)}
+            >
+              {plan.cta}
+            </button>
           </div>
         ))}
       </div>
@@ -120,9 +139,9 @@ function Premium() {
       <div className="premium-bottom-cta">
         <h2>Ready to go Premium?</h2>
         <p>Join thousands of anime fans enjoying ad-free streaming</p>
-        <Link to="/signup">
-          <button className="btn-primary">🚀 Get Premium Today</button>
-        </Link>
+        <button className="btn-primary" onClick={() => handlePlanClick("Premium")}>
+          🚀 Get Premium Today
+        </button>
       </div>
 
     </div>
