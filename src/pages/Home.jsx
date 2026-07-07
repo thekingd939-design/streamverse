@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { getTopAnime, getAnimeByGenre, getImage } from "../services/api";
+import ScrollReveal from "../components/ScrollReveal";
 import "../App.css";
 
 function AnimeCard({ mal_id, title, score, episodes, images, genres: animeGenres }) {
@@ -171,53 +172,65 @@ function Home() {
         onDot={setFeaturedIndex}
       />
 
-      <section className="stats-bar">
-        <div className="stat"><span className="stat-number">10,000+</span><span className="stat-label">Episodes</span></div>
-        <div className="stat-divider" />
-        <div className="stat"><span className="stat-number">500+</span><span className="stat-label">Anime Series</span></div>
-        <div className="stat-divider" />
-        <div className="stat"><span className="stat-number">HD</span><span className="stat-label">Quality</span></div>
-        <div className="stat-divider" />
-        <div className="stat"><span className="stat-number">Free</span><span className="stat-label">To Watch</span></div>
-      </section>
+      <ScrollReveal>
+        <section className="stats-bar">
+          <div className="stat"><span className="stat-number">10,000+</span><span className="stat-label">Episodes</span></div>
+          <div className="stat-divider" />
+          <div className="stat"><span className="stat-number">500+</span><span className="stat-label">Anime Series</span></div>
+          <div className="stat-divider" />
+          <div className="stat"><span className="stat-number">HD</span><span className="stat-label">Quality</span></div>
+          <div className="stat-divider" />
+          <div className="stat"><span className="stat-number">Free</span><span className="stat-label">To Watch</span></div>
+        </section>
+      </ScrollReveal>
 
       <div className="home-rows">
-        <AnimeRow title="🔥 Trending Now" animeList={trending} loading={loading} onSeeAll={() => navigate("/trending")} />
-        <AnimeRow title="⚔️ Top Action" animeList={action} loading={action.length === 0 && !loading} onSeeAll={() => navigate("/anime")} />
-        <AnimeRow title="💕 Romance" animeList={romance} loading={romance.length === 0 && !loading} onSeeAll={() => navigate("/anime")} />
+        <ScrollReveal>
+          <AnimeRow title="🔥 Trending Now" animeList={trending} loading={loading} onSeeAll={() => navigate("/trending")} />
+        </ScrollReveal>
+
+        <ScrollReveal delay={100}>
+          <AnimeRow title="⚔️ Top Action" animeList={action} loading={action.length === 0 && !loading} onSeeAll={() => navigate("/anime")} />
+        </ScrollReveal>
+
+        <ScrollReveal delay={100}>
+          <AnimeRow title="💕 Romance" animeList={romance} loading={romance.length === 0 && !loading} onSeeAll={() => navigate("/anime")} />
+        </ScrollReveal>
       </div>
 
-      <footer className="footer">
-        <div className="footer-top">
-          <div className="footer-brand">
-            <h3>StreamVerse</h3>
-            <p>Your ultimate anime streaming destination.</p>
+      <ScrollReveal>
+        <footer className="footer">
+          <div className="footer-top">
+            <div className="footer-brand">
+              <h3>StreamVerse</h3>
+              <p>Your ultimate anime streaming destination.</p>
+            </div>
+            <div className="footer-links">
+              <div className="footer-col">
+                <h4>Navigate</h4>
+                <a href="#">Home</a>
+                <a href="#">Trending</a>
+                <a href="#">Browse Anime</a>
+              </div>
+              <div className="footer-col">
+                <h4>Account</h4>
+                <a href="#">Login</a>
+                <a href="#">Sign Up</a>
+                <a href="#">Profile</a>
+              </div>
+              <div className="footer-col">
+                <h4>Info</h4>
+                <a href="#">Premium</a>
+                <a href="#">App Updates</a>
+                <a href="#">Schedule</a>
+              </div>
+            </div>
           </div>
-          <div className="footer-links">
-            <div className="footer-col">
-              <h4>Navigate</h4>
-              <a href="#">Home</a>
-              <a href="#">Trending</a>
-              <a href="#">Browse Anime</a>
-            </div>
-            <div className="footer-col">
-              <h4>Account</h4>
-              <a href="#">Login</a>
-              <a href="#">Sign Up</a>
-              <a href="#">Profile</a>
-            </div>
-            <div className="footer-col">
-              <h4>Info</h4>
-              <a href="#">Premium</a>
-              <a href="#">App Updates</a>
-              <a href="#">Schedule</a>
-            </div>
+          <div className="footer-bottom">
+            <p>© 2025 StreamVerse. Built with ❤️ for anime fans.</p>
           </div>
-        </div>
-        <div className="footer-bottom">
-          <p>© 2025 StreamVerse. Built with ❤️ for anime fans.</p>
-        </div>
-      </footer>
+        </footer>
+      </ScrollReveal>
 
     </div>
   );

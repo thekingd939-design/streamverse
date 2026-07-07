@@ -4662,3 +4662,247 @@ nav {
 @media (max-width: 768px) {
   .verify-banner { flex-direction: column; align-items: flex-start; }
 }
+/* ================================================
+   PREMIUM BUTTONS + SCROLL ANIMATIONS 🔥
+   ================================================ */
+
+/* --- SCROLL REVEAL BASE --- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* --- SMOOTH SCROLL FOR WHOLE SITE --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ================================================
+   PREMIUM BUTTON UPGRADES
+   ================================================ */
+
+/* --- ALL PRIMARY BUTTONS: Glow + Shine + 3D --- */
+.btn-primary,
+.auth-btn,
+.card-watch-btn,
+.continue-btn,
+.add-list-btn,
+.trending-watch-btn,
+.episode-play-btn,
+.plan-cta-premium,
+.featured-btn.btn-primary,
+.player-play-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, #7c6cf8 0%, #9b59f5 50%, #6c5ce7 100%) !important;
+  background-size: 200% 200% !important;
+  box-shadow:
+    0 4px 16px rgba(108, 92, 231, 0.4),
+    0 0 0 1px rgba(162, 155, 254, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18) !important;
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background-position 0.5s ease !important;
+  animation: btnGlowPulse 3s ease-in-out infinite;
+}
+
+/* Shine sweep overlay */
+.btn-primary::after,
+.auth-btn::after,
+.card-watch-btn::after,
+.continue-btn::after,
+.add-list-btn::after,
+.trending-watch-btn::after,
+.plan-cta-premium::after,
+.player-play-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+/* Shine triggers on hover */
+.btn-primary:hover::after,
+.auth-btn:hover::after,
+.card-watch-btn:hover::after,
+.continue-btn:hover::after,
+.add-list-btn:hover::after,
+.trending-watch-btn:hover::after,
+.plan-cta-premium:hover::after,
+.player-play-btn:hover::after {
+  left: 130%;
+}
+
+/* Hover: lift + brighter glow + gradient shift */
+.btn-primary:hover,
+.auth-btn:hover,
+.card-watch-btn:hover,
+.continue-btn:hover,
+.add-list-btn:hover,
+.trending-watch-btn:hover,
+.episode-play-btn:hover,
+.plan-cta-premium:hover,
+.player-play-btn:hover {
+  transform: translateY(-3px) scale(1.04) !important;
+  background-position: 100% 50% !important;
+  box-shadow:
+    0 10px 28px rgba(108, 92, 231, 0.6),
+    0 0 20px rgba(162, 155, 254, 0.4),
+    0 0 0 1px rgba(162, 155, 254, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 3D PRESS: pushes down when clicked */
+.btn-primary:active,
+.auth-btn:active,
+.card-watch-btn:active,
+.continue-btn:active,
+.add-list-btn:active,
+.trending-watch-btn:active,
+.episode-play-btn:active,
+.plan-cta-premium:active,
+.player-play-btn:active {
+  transform: translateY(1px) scale(0.98) !important;
+  box-shadow:
+    0 2px 8px rgba(108, 92, 231, 0.4),
+    inset 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+}
+
+/* --- SECONDARY BUTTONS: Glass + subtle 3D --- */
+.btn-secondary,
+.share-btn,
+.auth-btn-google,
+.profile-edit-btn,
+.see-all-btn,
+.back-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  transition:
+    transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    background 0.25s ease !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-secondary:hover,
+.share-btn:hover,
+.auth-btn-google:hover,
+.profile-edit-btn:hover {
+  transform: translateY(-3px) scale(1.03) !important;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(162, 155, 254, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.btn-secondary:active,
+.share-btn:active,
+.auth-btn-google:active,
+.profile-edit-btn:active,
+.see-all-btn:active,
+.back-btn:active {
+  transform: translateY(1px) scale(0.98) !important;
+  transition: transform 0.08s ease !important;
+}
+
+/* --- GENRE / DAY / TAB BUTTONS: bouncy press --- */
+.genre-btn,
+.day-tab,
+.nav-btn {
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.genre-btn:active,
+.day-tab:active,
+.nav-btn:active {
+  transform: scale(0.92) !important;
+}
+
+/* --- ANIMATED GRADIENT ON ACTIVE GENRE/TAB --- */
+.active-genre,
+.day-tab-active {
+  background: linear-gradient(135deg, #7c6cf8, #9b59f5, #6c5ce7) !important;
+  background-size: 200% 200% !important;
+  animation: gradientFlow 3s ease infinite !important;
+  box-shadow: 0 4px 16px rgba(108, 92, 231, 0.45) !important;
+}
+
+/* --- ICON BUTTONS: theme toggle + hamburger --- */
+.theme-toggle,
+.hamburger {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease !important;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1) !important;
+}
+
+.theme-toggle:active,
+.hamburger:active {
+  transform: scale(0.85) !important;
+}
+
+/* ================================================
+   ANIMATIONS
+   ================================================ */
+@keyframes btnGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 16px rgba(108, 92, 231, 0.4),
+      0 0 0 1px rgba(162, 155, 254, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 4px 20px rgba(108, 92, 231, 0.55),
+      0 0 14px rgba(162, 155, 254, 0.3),
+      0 0 0 1px rgba(162, 155, 254, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+  }
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn-primary, .auth-btn, .card-watch-btn, .continue-btn,
+  .add-list-btn, .trending-watch-btn, .plan-cta-premium, .player-play-btn {
+    animation: none;
+  }
+}
